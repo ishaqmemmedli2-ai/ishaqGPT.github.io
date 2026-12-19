@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IshaqGPT — Free &amp; Plus $1</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #131926;
+      --panel-2: #1a2233;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --border: #273248;
+      --danger: #ef4444;
+      --glass: rgba(16, 23, 36, 0.78);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 12% -8%, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(700px 360px at 90% 0%, rgba(16, 185, 129, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: var(--glass);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101b;
+      font-weight: 900;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.32);
+    }
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(26, 34, 51, 0.65);
+      border: 1px solid var(--border);
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav a:hover,
+    .nav a.active {
+      color: var(--text);
+      background: rgba(59, 130, 246, 0.18);
+    }
+    .nav .nav-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+    .nav button {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav button.plus {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #041b12;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      padding: 0;
+      border-radius: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .menu-toggle:hover { border-color: var(--accent); }
+    .menu-toggle:active { transform: scale(0.96); }
+
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    button { cursor: pointer; transition: background 0.16s ease, border-color 0.16s ease; }
+    button:hover { border-color: #475569; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    button.plus { background: var(--accent-2); border-color: var(--accent-2); color: #062116; font-weight: 700; }
+    button.recording { background: var(--danger); border-color: var(--danger); color: #fff; }
+    button.live-active { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .hero-note { color: var(--muted); margin: 0 0 16px; font-size: 0.95rem; }
+    .workspace {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 540px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 820px) {
+      .header-inner { padding: 10px 14px; }
+      .menu-toggle { display: inline-flex; }
+      .nav {
+        position: fixed;
+        top: 64px;
+        left: 12px;
+        right: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(19, 25, 38, 0.98);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+        z-index: 40;
+      }
+      .nav.open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+      .nav .nav-sep { display: none; }
+      .nav a, .nav button {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 12px 14px;
+        font-size: 0.98rem;
+      }
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      z-index: 25;
+    }
+    .nav-backdrop.open { display: block; }
+    @media (min-width: 821px) {
+      .nav-backdrop { display: none !important; }
+    }
+
+    .sidebar { display: flex; flex-direction: column; gap: 8px; }
+    .chat-item {
+      text-align: left;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .chat-item.active { border-color: var(--accent); background: #1e2d4a; }
+    .exports { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 12px; }
+    .chat-main { display: flex; flex-direction: column; gap: 12px; }
+    .chat-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .plan-toggle { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .plan-toggle button.active { outline: 2px solid #fff; }
+    .img-quota {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 999px;
+    }
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 340px;
+      max-height: 520px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .msg.assistant { align-self: flex-start; background: var(--panel-2); border: 1px solid var(--border); }
+    .msg.error { align-self: flex-start; background: rgba(239, 68, 68, 0.14); border: 1px solid var(--danger); color: #fca5a5; }
+    .msg-img {
+      display: block;
+      max-width: 220px;
+      max-height: 220px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .msg-actions { margin-top: 8px; display: flex; gap: 6px; }
+    .msg-actions button {
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--muted);
+    }
+    .msg-actions button:hover { color: var(--text); border-color: var(--accent); }
+
+    .preview-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .preview-bar.show { display: flex; }
+    .preview-bar img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .preview-bar .preview-name {
+      flex: 1;
+      font-size: 0.86rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .composer { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .composer textarea { flex: 1; min-width: 180px; resize: none; min-height: 44px; max-height: 140px; }
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .live-modal {
+      max-width: 380px;
+      text-align: center;
+      align-items: center;
+      padding: 28px 22px;
+    }
+    .live-orb {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      background: radial-gradient(circle at 30% 30%, #3b82f6, #1d4ed8);
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .live-orb.listening {
+      background: radial-gradient(circle at 30% 30%, #ef4444, #991b1b);
+      animation: pulseRing 1.4s infinite;
+    }
+    .live-orb.speaking {
+      background: radial-gradient(circle at 30% 30%, #10b981, #047857);
+      transform: scale(1.06);
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 22px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .row { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="#workspace" class="brand">
+        <span class="brand-mark">✦</span>
+        <span>IshaqGPT</span>
+        <span id="headerPlanBadge" class="brand-tag">FREE</span>
+      </a>
+      <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="Menyu" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav id="mainNav" class="nav" aria-label="Əsas menyu">
+        <a href="#workspace" class="active">💬 Tətbiq</a>
+        <a href="#plans">💎 Planlar</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button id="openSettingsBtn" type="button">🔊 Səs Ayarları</button>
+        <button id="openPlusBtn" class="plus" type="button">⚡ Plus $1</button>
+      </nav>
+    </div>
+  </header>
+  <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+  <main class="container">
+    <p class="hero-note">Yazı ilə söhbət et, şəkil at və ya <b>Canlı Səs</b> ilə danış — o da sənə yazı yerinə birbaşa səslə cavab versin.</p>
+
+    <section id="workspace" class="workspace">
+      <aside class="sidebar">
+        <button id="newChatBtn" class="primary" type="button">+ Yeni söhbət</button>
+        <div id="chatList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        <div class="exports">
+          <button id="exportTxtBtn" type="button">↓ TXT ixrac (Plus)</button>
+          <button id="exportJsonBtn" type="button">↓ JSON ixrac (Plus)</button>
+        </div>
+      </aside>
+
+      <div class="chat-main">
+        <div class="chat-top">
+          <div class="plan-toggle">
+            <button id="freePlanBtn" type="button" class="active">Free</button>
+            <button id="plusPlanBtn" type="button">Plus $1</button>
+            <span id="imgQuotaBadge" class="img-quota">Şəkil: 0/3</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button id="liveCallBtn" class="plus" type="button">📞 Canlı Səs</button>
+            <button id="autoVoiceBtn" type="button">Auto-səs: OFF</button>
+            <button id="stopSpeechBtn" type="button">■ Sus</button>
+          </div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <div id="imagePreviewBar" class="preview-bar">
+          <img id="previewThumb" src="" alt="Önizləmə" />
+          <span id="previewName" class="preview-name"></span>
+          <button id="removeImgBtn" type="button" title="Şəkli sil">✕</button>
+        </div>
+
+        <form id="composerForm" class="composer">
+          <input id="imageInput" type="file" accept="image/*" hidden />
+          <button id="attachImgBtn" type="button" title="Şəkil əlavə et">📎</button>
+          <textarea id="promptInput" placeholder="IshaqGPT-yə mesaj yaz, şəkil at və ya mikrofonla danış..."></textarea>
+          <select id="langSelect" aria-label="Dil">
+            <option value="AZ">AZ</option>
+            <option value="AR">AR</option>
+            <option value="EN">EN</option>
+            <option value="TR">TR</option>
+            <option value="RU">RU</option>
+            <option value="AUTO">AUTO (Plus)</option>
+          </select>
+          <button id="micBtn" type="button" title="Mikrofon">🎤</button>
+          <button id="sendBtn" class="primary" type="submit">➤</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="plans" class="plans">
+      <div class="card">
+        <h3>Free</h3>
+        <p class="muted">$0 / ay</p>
+        <p>Əsas mətn və səsli söhbət, Canlı Səs rejimi, yerli tarixçə, standart olaraq <b>3 ədəd şəkil</b> yükləmə.</p>
+      </div>
+      <div class="card">
+        <h3>Plus $1</h3>
+        <p class="muted">$1 / ay</p>
+        <p><b>Limitsiz şəkil</b> yükləmə, AUTO dil rejimi, genişləndirilmiş səsli cavab və TXT / JSON söhbət ixracı.</p>
+        <button type="button" class="plus" onclick="openPlusModal()">Lisenziya / Plus aktivləşdir</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="liveModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal live-modal">
+      <div id="liveOrb" class="live-orb">🎙️</div>
+      <h3 id="liveStatusTitle" style="margin:4px 0 0;">Dinləyirəm...</h3>
+      <p id="liveStatusSub" class="muted" style="margin:0;">Danış, bitirəndə IshaqGPT sənə səslə cavab verəcək.</p>
+      <div class="row" style="justify-content:center;margin-top:8px;">
+        <button id="liveMuteBtn" type="button">🔇 Cavabı susdur</button>
+        <button id="endLiveCallBtn" class="recording" type="button">■ Zəngi bitir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 style="margin:0;">Səs Ayarları</h3>
+      <label class="muted">
+        Oxuma sürəti (rate): <span id="rateVal">1.0</span>
+        <input id="rateInput" type="range" min="0.7" max="1.4" step="0.1" value="1.0" style="width:100%;" />
+      </label>
+      <div class="row">
+        <button id="clearErrorsBtn" type="button">Səhvləri sil</button>
+        <button id="closeSettingsBtn" class="primary" type="button">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="plusModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 style="margin:0;">IshaqGPT Plus ($1)</h3>
+      <p class="muted" style="margin:0;">Standart (Free) planda 3 şəkil limiti var. Limitsiz şəkil üçün Plus rejimini aktivləşdir.</p>
+      <input id="licenseInput" type="text" placeholder="ISHAQ-PLUS-..." />
+      <div class="row">
+        <button id="activateLicenseBtn" class="plus" type="button">Aktivləşdir</button>
+        <button id="closePlusBtn" type="button">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_PROXY_URL = "https://fragrant-bar-2292.ishaqmemmedli2.workers.dev";
+    const STORAGE_KEY = "ishaqgpt_chats_v1";
+    const PLAN_KEY = "ishaqgpt_plan_v1";
+    const RATE_KEY = "ishaqgpt_rate_v1";
+    const AUTO_VOICE_KEY = "ishaqgpt_autovoice_v1";
+    const IMG_USED_KEY = "ishaqgpt_img_used_v1";
+    const FREE_IMAGE_LIMIT = 3;
+
+    const LANG_LOCALE = {
+      AZ: "az-AZ",
+      AR: "ar-SA",
+      EN: "en-US",
+      TR: "tr-TR",
+      RU: "ru-RU"
+    };
+
+    const savedAutoVoice = localStorage.getItem(AUTO_VOICE_KEY);
+    let state = {
+      plan: localStorage.getItem(PLAN_KEY) === "plus" ? "plus" : "free",
+      rate: parseFloat(localStorage.getItem(RATE_KEY) || "1.0") || 1.0,
+      autoVoice: savedAutoVoice === null ? false : savedAutoVoice === "true",
+      imagesUsed: parseInt(localStorage.getItem(IMG_USED_KEY) || "0", 10) || 0,
+      pendingImage: null,
+      chats: loadChats(),
+      activeId: null,
+      sending: false,
+      recording: false,
+      liveCall: false,
+      liveBusy: false
+    };
+
+    const mainNav = document.getElementById("mainNav");
+    const navBackdrop = document.getElementById("navBackdrop");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+
+    function setMobileMenu(open) {
+      mainNav.classList.toggle("open", open);
+      navBackdrop.classList.toggle("open", open);
+      menuToggleBtn.setAttribute("aria-expanded", String(open));
+      menuToggleBtn.textContent = open ? "✕" : "☰";
+    }
+
+    menuToggleBtn.onclick = () => setMobileMenu(!mainNav.classList.contains("open"));
+    navBackdrop.onclick = () => setMobileMenu(false);
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.querySelectorAll("a").forEach(a => a.classList.remove("active"));
+        link.classList.add("active");
+        setMobileMenu(false);
+      });
+    });
+    mainNav.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => setMobileMenu(false)));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setMobileMenu(false);
+        document.getElementById("settingsModal").classList.remove("open");
+        document.getElementById("plusModal").classList.remove("open");
+        if (state.liveCall) stopLiveCall();
+      }
+    });
+
+    function loadChats() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveChats() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.chats));
+    }
+
+    function ensureActiveChat() {
+      if (!state.chats.length) {
+        const id = "chat_" + Date.now();
+        state.chats.push({ id, title: "Yeni söhbət", messages: [] });
+        state.activeId = id;
+        saveChats();
+      } else if (!state.chats.some(c => c.id === state.activeId)) {
+        state.activeId = state.chats[0].id;
+      }
+      return state.chats.find(c => c.id === state.activeId);
+    }
+
+    function renderPlanUI() {
+      const isPlus = state.plan === "plus";
+      const badge = document.getElementById("headerPlanBadge");
+      badge.textContent = isPlus ? "PLUS $1" : "FREE";
+      badge.style.background = isPlus ? "rgba(16, 185, 129, 0.18)" : "rgba(59, 130, 246, 0.16)";
+      badge.style.color = isPlus ? "#6ee7b7" : "#93c5fd";
+      badge.style.borderColor = isPlus ? "rgba(16, 185, 129, 0.35)" : "rgba(59, 130, 246, 0.3)";
+
+      document.getElementById("freePlanBtn").classList.toggle("active", !isPlus);
+      document.getElementById("plusPlanBtn").classList.toggle("active", isPlus);
+      document.getElementById("imgQuotaBadge").textContent = isPlus
+        ? "Şəkil: ∞"
+        : `Şəkil: ${state.imagesUsed}/${FREE_IMAGE_LIMIT}`;
+
+      const autoOption = document.querySelector('#langSelect option[value="AUTO"]');
+      if (autoOption) autoOption.disabled = !isPlus;
+      if (!isPlus && document.getElementById("langSelect").value === "AUTO") {
+        document.getElementById("langSelect").value = "AZ";
+      }
+      document.getElementById("autoVoiceBtn").textContent = "Auto-səs: " + (state.autoVoice ? "ON" : "OFF");
+      const liveBtn = document.getElementById("liveCallBtn");
+      liveBtn.classList.toggle("live-active", state.liveCall);
+      liveBtn.textContent = state.liveCall ? "📞 Canlı Səs: ON" : "📞 Canlı Səs";
+    }
+
+    function renderChatList() {
+      const list = document.getElementById("chatList");
+      list.innerHTML = "";
+      for (const chat of state.chats) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chat-item" + (chat.id === state.activeId ? " active" : "");
+        btn.textContent = chat.title || "Söhbət";
+        btn.onclick = () => {
+          state.activeId = chat.id;
+          renderAll();
+        };
+        list.appendChild(btn);
+      }
+    }
+
+    function renderMessages() {
+      const chat = ensureActiveChat();
+      const box = document.getElementById("messages");
+      box.innerHTML = "";
+      for (const m of chat.messages) {
+        if (m.voiceOnly && !state.showVoiceTranscripts) continue;
+        const div = document.createElement("div");
+        div.className = "msg " + (m.role === "user" ? "user" : m.role === "error" ? "error" : "assistant");
+
+        if (m.imageDataUrl) {
+          const img = document.createElement("img");
+          img.src = m.imageDataUrl;
+          img.alt = "Göndərilən şəkil";
+          img.className = "msg-img";
+          div.appendChild(img);
+        }
+
+        if (m.text) {
+          const textEl = document.createElement("div");
+          textEl.textContent = m.text;
+          div.appendChild(textEl);
+        }
+
+        if (m.role === "assistant") {
+          const actions = document.createElement("div");
+          actions.className = "msg-actions";
+          const speakBtn = document.createElement("button");
+          speakBtn.type = "button";
+          speakBtn.textContent = "🔊 Səsli oxu";
+          speakBtn.onclick = () => speak(m.text, m.lang || document.getElementById("langSelect").value);
+          actions.appendChild(speakBtn);
+          div.appendChild(actions);
+        }
+        box.appendChild(div);
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAll() {
+      renderPlanUI();
+      renderChatList();
+      renderMessages();
+    }
+
+    function clearPendingImage() {
+      state.pendingImage = null;
+      document.getElementById("imageInput").value = "";
+      document.getElementById("previewThumb").src = "";
+      document.getElementById("previewName").textContent = "";
+      document.getElementById("imagePreviewBar").classList.remove("show");
+    }
+
+    document.getElementById("attachImgBtn").onclick = () => {
+      if (state.plan !== "plus" && state.imagesUsed >= FREE_IMAGE_LIMIT) {
+        alert(`Standart (Free) planda maksimum ${FREE_IMAGE_LIMIT} şəkil yükləyə bilərsən. Limitsiz şəkil üçün Plus $1 aktivləşdir.`);
+        openPlusModal();
+        return;
+      }
+      document.getElementById("imageInput").click();
+    };
+
+    document.getElementById("removeImgBtn").onclick = clearPendingImage;
+
+    document.getElementById("imageInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        alert("Zəhmət olmasa yalnız şəkil faylı seç.");
+        clearPendingImage();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        const base64 = dataUrl.split(",")[1] || "";
+        state.pendingImage = { name: file.name, mimeType: file.type, data: base64, dataUrl };
+        document.getElementById("previewThumb").src = dataUrl;
+        document.getElementById("previewName").textContent = file.name;
+        document.getElementById("imagePreviewBar").classList.add("show");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    let activeUtterances = [];
+    let speakingTimer = null;
+    let speechToken = 0;
+
+    function splitForSpeech(text) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return [];
+      const matches = clean.match(/[^.!?…]+[.!?…]*|.+$/g);
+      return matches ? matches.map(s => s.trim()).filter(Boolean) : [clean];
+    }
+
+    function stopSpeech() {
+      speechToken += 1;
+      clearTimeout(speakingTimer);
+      activeUtterances = [];
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function pickBestVoice(locale) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const lower = (locale || "az-AZ").toLowerCase();
+      return (
+        voices.find(v => v.lang.toLowerCase() === lower) ||
+        voices.find(v => v.lang.toLowerCase().startsWith(lower.split("-")[0])) ||
+        voices.find(v => v.lang.toLowerCase().startsWith("tr")) ||
+        voices.find(v => v.lang.toLowerCase().startsWith("en")) ||
+        voices[0]
+      );
+    }
+
+    function speak(text, lang, onDone) {
+      if (!("speechSynthesis" in window) || (state.recording && !state.liveCall)) {
+        if (onDone) onDone();
+        return;
+      }
+      stopSpeech();
+
+      const parts = splitForSpeech(text);
+      if (!parts.length) {
+        if (onDone) onDone();
+        return;
+      }
+
+      const token = speechToken;
+      const locale = LANG_LOCALE[lang] || "az-AZ";
+      const voice = pickBestVoice(locale);
+      let finished = false;
+      const finishOnce = () => {
+        if (finished || token !== speechToken) return;
+        finished = true;
+        activeUtterances = [];
+        if (onDone) onDone();
+      };
+
+      activeUtterances = parts.map((chunk, idx) => {
+        const u = new SpeechSynthesisUtterance(chunk);
+        u.rate = state.rate;
+        u.lang = voice ? voice.lang : locale;
+        if (voice) u.voice = voice;
+        if (idx === parts.length - 1) {
+          u.onend = finishOnce;
+          u.onerror = finishOnce;
+        }
+        return u;
+      });
+
+      speakingTimer = setTimeout(() => {
+        if (token !== speechToken) return;
+        for (const u of activeUtterances) {
+          window.speechSynthesis.speak(u);
+        }
+      }, 80);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    async function requestReply(messages, lang, imageObj, voiceMode) {
+      const systemPrompt = voiceMode
+        ? `Sən IshaqGPT-sən. Səsli zəngdəsən — qısa, təbii, danışıq dilində və simvolsız (markdown/emoji olmadan) ${lang === "AUTO" ? "uyğun" : lang} dilində cavab ver.`
+        : (lang === "AUTO" && state.plan === "plus"
+          ? "Sən IshaqGPT-sən. İstifadəçinin mesajındakı dili avtomatik müəyyən et və həmin dildə aydın, faydalı cavab ver."
+          : `Sən IshaqGPT-sən. Cavabını ${lang} dilində və aydın şəkildə ver.`);
+
+      const payload = {
+        plan: state.plan,
+        lang,
+        systemPrompt,
+        messages: messages.slice(-12).map(m => ({ role: m.role, text: m.text }))
+      };
+      if (imageObj) {
+        payload.image = { mimeType: imageObj.mimeType, data: imageObj.data };
+      }
+
+      const res = await fetch(API_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data.reply || "Boş cavab.";
+    }
+
+    async function sendMessage(text) {
+      const trimmed = text.trim();
+      const imageObj = state.pendingImage;
+      if ((!trimmed && !imageObj) || state.sending) return;
+
+      if (imageObj && state.plan !== "plus" && state.imagesUsed >= FREE_IMAGE_LIMIT) {
+        alert(`Standart (Free) planda maksimum ${FREE_IMAGE_LIMIT} şəkil limiti dolub.`);
+        openPlusModal();
+        return;
+      }
+
+      const chat = ensureActiveChat();
+      const userMsg = { role: "user", text: trimmed || "Bu şəkilə bax və izah et." };
+      if (imageObj) userMsg.imageDataUrl = imageObj.dataUrl;
+      chat.messages.push(userMsg);
+      if (chat.title === "Yeni söhbət") chat.title = (trimmed || "Şəkil söhbəti").slice(0, 28);
+
+      if (imageObj && state.plan !== "plus") {
+        state.imagesUsed += 1;
+        localStorage.setItem(IMG_USED_KEY, String(state.imagesUsed));
+      }
+      clearPendingImage();
+      saveChats();
+      renderAll();
+
+      const lang = document.getElementById("langSelect").value;
+      state.sending = true;
+      document.getElementById("sendBtn").disabled = true;
+
+      try {
+        const history = chat.messages.filter(m => m.role === "user" || m.role === "assistant");
+        const reply = await requestReply(history, lang, imageObj, false);
+        chat.messages.push({ role: "assistant", text: reply, lang });
+        saveChats();
+        renderMessages();
+        if (state.autoVoice) speak(reply, lang);
+      } catch (err) {
+        chat.messages.push({ role: "error", text: "Xəta: " + (err && err.message ? err.message : "Failed to fetch") });
+        saveChats();
+        renderMessages();
+      } finally {
+        state.sending = false;
+        document.getElementById("sendBtn").disabled = false;
+      }
+    }
+
+    document.getElementById("composerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("promptInput");
+      const val = input.value;
+      input.value = "";
+      sendMessage(val);
+    });
+
+    document.getElementById("promptInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        document.getElementById("composerForm").requestSubmit();
+      }
+    });
+
+    document.getElementById("newChatBtn").onclick = () => {
+      const id = "chat_" + Date.now();
+      state.chats.unshift({ id, title: "Yeni söhbət", messages: [] });
+      state.activeId = id;
+      saveChats();
+      renderAll();
+    };
+
+    document.getElementById("freePlanBtn").onclick = () => {
+      state.plan = "free";
+      localStorage.setItem(PLAN_KEY, "free");
+      renderPlanUI();
+    };
+
+    function openPlusModal() { document.getElementById("plusModal").classList.add("open"); }
+    document.getElementById("openPlusBtn").onclick = openPlusModal;
+    document.getElementById("plusPlanBtn").onclick = openPlusModal;
+    document.getElementById("closePlusBtn").onclick = () => document.getElementById("plusModal").classList.remove("open");
+    document.getElementById("activateLicenseBtn").onclick = () => {
+      const code = document.getElementById("licenseInput").value.trim();
+      if (code.length < 4) return alert("Zəhmət olmasa lisenziya kodu daxil et.");
+      state.plan = "plus";
+      localStorage.setItem(PLAN_KEY, "plus");
+      document.getElementById("plusModal").classList.remove("open");
+      renderPlanUI();
+    };
+
+    document.getElementById("openSettingsBtn").onclick = () => {
+      document.getElementById("rateInput").value = state.rate;
+      document.getElementById("rateVal").textContent = state.rate.toFixed(1);
+      document.getElementById("settingsModal").classList.add("open");
+    };
+    document.getElementById("closeSettingsBtn").onclick = () => document.getElementById("settingsModal").classList.remove("open");
+    document.getElementById("rateInput").oninput = (e) => {
+      state.rate = parseFloat(e.target.value) || 1.0;
+      localStorage.setItem(RATE_KEY, String(state.rate));
+      document.getElementById("rateVal").textContent = state.rate.toFixed(1);
+    };
+    document.getElementById("clearErrorsBtn").onclick = () => {
+      const chat = ensureActiveChat();
+      chat.messages = chat.messages.filter(m => m.role !== "error");
+      saveChats();
+      renderMessages();
+    };
+
+    document.getElementById("autoVoiceBtn").onclick = () => {
+      state.autoVoice = !state.autoVoice;
+      localStorage.setItem(AUTO_VOICE_KEY, String(state.autoVoice));
+      renderPlanUI();
+    };
+    document.getElementById("stopSpeechBtn").onclick = stopSpeech;
+
+    function exportChat(format) {
+      if (state.plan !== "plus") return openPlusModal();
+      const chat = ensureActiveChat();
+      const content = format === "json"
+        ? JSON.stringify(chat, null, 2)
+        : chat.messages.map(m => `[${m.role.toUpperCase()}] ${m.text}`).join("\n\n");
+      const blob = new Blob([content], { type: format === "json" ? "application/json" : "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${chat.title || "ishaqgpt"}.${format}`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    document.getElementById("exportTxtBtn").onclick = () => exportChat("txt");
+    document.getElementById("exportJsonBtn").onclick = () => exportChat("json");
+
+    const micBtn = document.getElementById("micBtn");
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let liveRec = null;
+
+    function setLiveOrb(mode, title, sub) {
+      const orb = document.getElementById("liveOrb");
+      orb.className = "live-orb" + (mode ? " " + mode : "");
+      orb.textContent = mode === "speaking" ? "🔊" : mode === "listening" ? "🎙️" : "⏳";
+      document.getElementById("liveStatusTitle").textContent = title;
+      document.getElementById("liveStatusSub").textContent = sub;
+    }
+
+    async function listenOnceForLive() {
+      if (!state.liveCall || !SpeechRecognition) return;
+      if (liveRec) {
+        try { liveRec.abort(); } catch {}
+        liveRec = null;
+      }
+
+      const r = new SpeechRecognition();
+      liveRec = r;
+      r.continuous = false;
+      r.interimResults = false;
+      r.maxAlternatives = 1;
+      const lang = document.getElementById("langSelect").value;
+      r.lang = LANG_LOCALE[lang] || "az-AZ";
+
+      r.onstart = () => {
+        setLiveOrb("listening", "Dinləyirəm...", "Sualını ver, bitirəndə səslə cavab verəcəyəm.");
+      };
+
+      r.onresult = async (e) => {
+        const transcript = (e.results[0]?.[0]?.transcript || "").trim();
+        if (!transcript || !state.liveCall) return;
+
+        state.liveBusy = true;
+        setLiveOrb("", "Düşünürəm...", "Cavab hazırlanır...");
+
+        const chat = ensureActiveChat();
+        chat.messages.push({ role: "user", text: transcript, voiceOnly: true });
+        saveChats();
+
+        try {
+          const history = chat.messages.filter(m => m.role === "user" || m.role === "assistant");
+          const reply = await requestReply(history, lang, null, true);
+          chat.messages.push({ role: "assistant", text: reply, lang, voiceOnly: true });
+          saveChats();
+
+          if (!state.liveCall) return;
+          setLiveOrb("speaking", "Danışıram...", "Cavab səsli verilir.");
+          speak(reply, lang, () => {
+            state.liveBusy = false;
+            if (state.liveCall) listenOnceForLive();
+          });
+        } catch {
+          state.liveBusy = false;
+          if (!state.liveCall) return;
+          setLiveOrb("speaking", "Bağlantı xətası", "Yenidən cəhd et.");
+          speak("Bağlantı xətası oldu, yenidən de.", lang, () => {
+            if (state.liveCall) listenOnceForLive();
+          });
+        }
+      };
+
+      r.onerror = (e) => {
+        if (!state.liveCall || state.liveBusy) return;
+        if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+          alert("Mikrofon icazəsi verilməyib.");
+          stopLiveCall();
+          return;
+        }
+        setTimeout(() => {
+          if (state.liveCall && !state.liveBusy) listenOnceForLive();
+        }, 500);
+      };
+
+      r.onend = () => {
+        liveRec = null;
+        if (state.liveCall && !state.liveBusy) {
+          setTimeout(() => {
+            if (state.liveCall && !state.liveBusy) listenOnceForLive();
+          }, 220);
+        }
+      };
+
+      try {
+        r.start();
+      } catch {
+        liveRec = null;
+      }
+    }
+
+    async function startLiveCall() {
+      if (!SpeechRecognition) {
+        alert("Bu brauzer canlı səs rejimini dəstəkləmir.");
+        return;
+      }
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach(t => t.stop());
+        } catch {
+          alert("Mikrofona giriş alınmadı.");
+          return;
+        }
+      }
+      stopSpeech();
+      state.liveCall = true;
+      state.liveBusy = false;
+      renderPlanUI();
+      document.getElementById("liveModal").classList.add("open");
+      listenOnceForLive();
+    }
+
+    function stopLiveCall() {
+      state.liveCall = false;
+      state.liveBusy = false;
+      stopSpeech();
+      if (liveRec) {
+        try { liveRec.abort(); } catch {}
+        liveRec = null;
+      }
+      document.getElementById("liveModal").classList.remove("open");
+      renderPlanUI();
+    }
+
+    document.getElementById("liveCallBtn").onclick = () => (state.liveCall ? stopLiveCall() : startLiveCall());
+    document.getElementById("endLiveCallBtn").onclick = stopLiveCall;
+    document.getElementById("liveMuteBtn").onclick = () => {
+      stopSpeech();
+      state.liveBusy = false;
+      if (state.liveCall) listenOnceForLive();
+    };
+
+    if (SpeechRecognition) {
+      let rec = null;
+      let manualStop = false;
+
+      function createRecognizer() {
+        const r = new SpeechRecognition();
+        r.continuous = false;
+        r.interimResults = true;
+        r.maxAlternatives = 1;
+
+        r.onstart = () => {
+          state.recording = true;
+          manualStop = false;
+          micBtn.classList.add("recording");
+          micBtn.textContent = "⏹️";
+          stopSpeech();
+        };
+
+        r.onresult = (e) => {
+          let finalText = "";
+          let interimText = "";
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            const res = e.results[i];
+            if (res.isFinal) finalText += res[0].transcript;
+            else interimText += res[0].transcript;
+          }
+          const promptEl = document.getElementById("promptInput");
+          promptEl.value = (finalText || interimText).trim();
+          if (finalText.trim()) sendMessage(finalText.trim());
+        };
+
+        r.onerror = (e) => {
+          state.recording = false;
+          micBtn.classList.remove("recording");
+          micBtn.textContent = "🎤";
+          if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+            alert("Mikrofon icazəsi rədd edilib. Brauzer ayarlarından icazə ver.");
+          } else if (e.error === "audio-capture") {
+            alert("Mikrofon tapılmadı və ya başqa tətbiq tərəfindən tutulub.");
+          } else if (e.error === "network") {
+            alert("Səs tanıma servisinə şəbəkə bağlantısı kəsildi.");
+          }
+        };
+
+        r.onend = () => {
+          state.recording = false;
+          micBtn.classList.remove("recording");
+          micBtn.textContent = "🎤";
+          if (!manualStop) rec = null;
+        };
+
+        return r;
+      }
+
+      micBtn.onclick = async () => {
+        if (state.recording && rec) {
+          manualStop = true;
+          rec.stop();
+          return;
+        }
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            stream.getTracks().forEach(t => t.stop());
+          } catch {
+            alert("Mikrofona giriş alınmadı. İcazəni yoxla.");
+            return;
+          }
+        }
+        rec = createRecognizer();
+        const lang = document.getElementById("langSelect").value;
+        rec.lang = LANG_LOCALE[lang] || "az-AZ";
+        try {
+          rec.start();
+        } catch {
+          rec = null;
+          state.recording = false;
+          micBtn.classList.remove("recording");
+          micBtn.textContent = "🎤";
+        }
+      };
+    } else {
+      micBtn.onclick = () => alert("Bu brauzer mikrofon tanımanı dəstəkləmir.");
+    }
+
+    ensureActiveChat();
+    renderAll();
+  </script>
+</body>
+</html>
